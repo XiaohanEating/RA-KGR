@@ -26,6 +26,10 @@ def frame(ax, labels, *, x=0, y=1, **kwargs):
                       borderaxespad=0, handletextpad=0.45, columnspacing=1.15, **kwargs)
 
 
+def bar_style(color, hatch=""):
+    return {"facecolor": color, "edgecolor": INK, "hatch": hatch, "linewidth": 0.35}
+
+
 def numbers(values):
     return tuple(100 * float(value) for value in values)
 

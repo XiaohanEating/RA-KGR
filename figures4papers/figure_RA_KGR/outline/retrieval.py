@@ -11,7 +11,7 @@ import numpy as np
 
 from rakgr.analysis import paper_tables as tables
 from common import (BLUE, DATASETS, GRAY, INK, LIGHT_BLUE, ORANGE, PALE_BLUE,
-                    TEAL, WIDTH, frame, interval, numbers, panel_heading, plt,
+                    TEAL, WIDTH, bar_style, frame, interval, numbers, panel_heading, plt,
                     quantitative_axis, signed, text_box)
 
 METRICS = {"aes": ("AES", BLUE, "o"), "ecc": ("ECC", ORANGE, "s")}
@@ -97,11 +97,11 @@ def selection_latency(root):
     stable_ax, timing_ax = [fig.add_subplot(cell) for cell in grid]
     panel_heading(stable_ax, "a", "Validation resampling", x=-0.99, y=1.23)
     panel_heading(timing_ax, "b", "Retrieval latency", x=-0.42, y=1.23)
-    frame(stable_ax, [Patch(facecolor=BLUE, label="With partner score"),
-                      Patch(facecolor="#B7C4CE", label="Without partner score")],
+    frame(stable_ax, [Patch(label="With partner score", **bar_style(BLUE, "")),
+                      Patch(label="Without partner score", **bar_style("#B7C4CE", "/"))],
           x=-0.97, y=1.12, ncol=2)
-    frame(timing_ax, [Patch(facecolor=TEAL, label="Mean"),
-                      Patch(facecolor=ORANGE, label="95th percentile")],
+    frame(timing_ax, [Patch(label="Mean", **bar_style(TEAL, "")),
+                      Patch(label="95th percentile", **bar_style(ORANGE, "/"))],
           x=-0.42, y=1.12, ncol=2)
     for i, (dataset, title) in enumerate(DATASETS.items()):
         phase = root / "results" / "phase3"
@@ -117,8 +117,8 @@ def selection_latency(root):
             y = group_start + j
             with_score = 100 * counts[form, "乘伙伴得分"] / total
             without = 100 * counts[form, "不乘伙伴得分"] / total
-            stable_ax.barh(y, with_score, height=0.56, color=BLUE, zorder=2)
-            stable_ax.barh(y, without, left=with_score, height=0.56, color="#B7C4CE", zorder=2)
+            stable_ax.barh(y, with_score, height=0.56, zorder=2, **bar_style(BLUE))
+            stable_ax.barh(y, without, left=with_score, height=0.56, zorder=2, **bar_style("#B7C4CE", "/"))
             text_box(stable_ax, -0.07, y, label, ha="right",
                      transform=stable_ax.get_yaxis_transform(), fontsize=6.7, color=INK)
             text_box(stable_ax, with_score + without + 1.5, y, f"{with_score + without:g}",
@@ -141,7 +141,7 @@ def selection_latency(root):
             for offset, field, color in ((-0.15, "均值", TEAL), (0.15, "95分位", ORANGE)):
                 ms = float(row[prefix + field])
                 timing_ax.barh(y + offset, ms - bar_start, left=bar_start, height=0.24,
-                               color=color, zorder=2)
+                               zorder=2, **bar_style(color, "/" if offset > 0 else ""))
                 label = f"{ms:.1f}" if ms < 1000 else f"{ms:,.0f}"
                 text_box(timing_ax, ms * 1.11, y + offset, label, ha="left",
                          fontsize=6.65, color=INK)
@@ -193,13 +193,13 @@ def strata_calibration(root):
         ax = fig.add_subplot(calibration[i])
         if i == 0:
             panel_heading(ax, "b", "Calibration by risk quintile", x=-0.10, y=1.53)
-            frame(ax, [Patch(facecolor=LIGHT_BLUE, label="Predicted"),
-                       Patch(facecolor=TEAL, label="Observed")], x=-0.07, y=1.275, ncol=2)
+            frame(ax, [Patch(label="Predicted", **bar_style(LIGHT_BLUE, "")),
+                       Patch(label="Observed", **bar_style(TEAL, "/"))], x=-0.07, y=1.275, ncol=2)
         summary = json.loads((folder / "gate_quality_summary.json").read_text(encoding="utf-8"))
         bins = summary["校准"]
         x = np.arange(len(bins))
         for offset, key, color in ((-0.18, "链长风险", LIGHT_BLUE), (0.18, "两跳及以上占比", TEAL)):
-            ax.bar(x + offset, [b[key] for b in bins], width=0.33, color=color, zorder=2)
+            ax.bar(x + offset, [b[key] for b in bins], width=0.33, zorder=2, **bar_style(color, "/" if offset > 0 else ""))
         text_box(ax, 0.01, 1.015, f"{title}   AUC {summary['auc']:.3f}", ha="left",
                  va="bottom", transform=ax.transAxes, fontsize=7.65, color=INK, fontweight="bold")
         ax.set(ylim=(0, 1.05), yticks=(0, 0.5, 1))
