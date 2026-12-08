@@ -1,0 +1,98 @@
+{
+ "scope": "topic",
+ "epoch": 1,
+ "primary": "答案证据齐备",
+ "base": {
+  "val_chain_complete": 0.5916666666666667,
+  "val_answer_served": 0.9033333333333333
+ },
+ "rakgr": {
+  "form": "P",
+  "partner_score": true,
+  "anchors": 100,
+  "lam": 4.0,
+  "val_answer_served": 0.9433333333333334,
+  "answer_rescued": 24,
+  "answer_broken": 0,
+  "val_chain_complete": 0.625,
+  "rescued": 28,
+  "broken": 8
+ },
+ "successor_only": {
+  "form": "A",
+  "partner_score": false,
+  "anchors": 100,
+  "lam": 1.0,
+  "val_answer_served": 0.9366666666666666,
+  "answer_rescued": 22,
+  "answer_broken": 2,
+  "val_chain_complete": 0.59,
+  "rescued": 19,
+  "broken": 20
+ },
+ "no_gate": {
+  "form": "P",
+  "partner_score": true,
+  "anchors": 100,
+  "lam": 4.0,
+  "val_answer_served": 0.9433333333333334,
+  "answer_rescued": 24,
+  "answer_broken": 0,
+  "val_chain_complete": 0.6266666666666667,
+  "rescued": 30,
+  "broken": 9
+ },
+ "sibling_only": {
+  "form": "H",
+  "partner_score": true,
+  "anchors": 100,
+  "lam": 0.125,
+  "val_answer_served": 0.9116666666666666,
+  "answer_rescued": 9,
+  "answer_broken": 4,
+  "val_chain_complete": 0.5833333333333334,
+  "rescued": 6,
+  "broken": 11
+ },
+ "table": {
+  "form": "C",
+  "partner_score": true,
+  "anchors": 300,
+  "lam": 0.5,
+  "val_answer_served": 0.93,
+  "answer_rescued": 24,
+  "answer_broken": 8,
+  "val_chain_complete": 0.5866666666666667,
+  "rescued": 28,
+  "broken": 31
+ },
+ "cosine": {
+  "form": "C",
+  "partner_score": true,
+  "anchors": 100,
+  "lam": 0.125,
+  "val_answer_served": 0.8866666666666667,
+  "answer_rescued": 10,
+  "answer_broken": 20,
+  "val_chain_complete": 0.5233333333333333,
+  "rescued": 11,
+  "broken": 52
+ },
+ "untrained": {
+  "form": "C",
+  "partner_score": true,
+  "anchors": 100,
+  "lam": 0.125,
+  "val_answer_served": 0.8866666666666667,
+  "answer_rescued": 4,
+  "answer_broken": 14,
+  "val_chain_complete": 0.54,
+  "rescued": 11,
+  "broken": 42
+ },
+ "validation_sample": {
+  "size": 600,
+  "of": 2837,
+  "seed": 0
+ }
+}

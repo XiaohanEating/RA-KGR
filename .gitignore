@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.env*
+*.log
+outputs/
+third_party/
+results/paper/
+paper/
